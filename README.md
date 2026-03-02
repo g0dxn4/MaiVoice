@@ -1,49 +1,69 @@
-# 🎙️ MaiVoice
-> **The High-Performance, Local AI Dictation Tool for Linux.**
+# MaiVoice
 
-MaiVoice is a sleek, privacy-focused voice-to-text utility powered by **Faster-Whisper**. It runs entirely on your machine, using the state-of-the-art `faster-distil-whisper-large-v3` model to deliver instant, accurate transcriptions directly to your clipboard.
+**Local AI voice dictation for Linux — lives in your system tray.**
 
-## ✨ Features
+MaiVoice is a privacy-focused speech-to-text tool powered by [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper). It runs entirely on your machine using the `faster-distil-whisper-large-v3` model with GPU acceleration for near-instant transcriptions.
 
-- **🚀 Smart Performance**: Implements a "Keep-Alive" strategy. The AI model stays loaded for 30 seconds after use for instant subsequent dictations, then unloads to free up your GPU.
-- **📋 Clipboard-First Workflow**: Transcribed text is automatically copied to your clipboard. Just paste (`Ctrl+V`) wherever you need it.
-- **🔒 100% Local & Private**: No data leaves your machine. Powered by OpenAI's Whisper running locally.
-- **🔔 Gentle Sound Design**: Features custom synthesized ADSR audio notifications (soft chimes and pops) that are pleasant to hear all day.
-- **👻 Hidden Mode**: Toggle the UI with a hotkey and rely entirely on audio cues for a distraction-free experience.
-- **🖥️ System Tray Integration**: Runs quietly in the background with a system tray icon for quick controls.
+## Features
 
-## 🚀 Quick Start
+- **Tray-only** — no floating overlay, just a system tray icon with right-click menu
+- **Global hotkeys** — evdev-based, works on both X11 and Wayland
+- **Customizable keybinds** — change hotkeys via Settings dialog, persisted across restarts
+- **Clipboard-first** — transcriptions go straight to your clipboard (`wl-copy` on Wayland)
+- **Desktop notifications** — shows transcription results as system notifications
+- **Model keep-alive** — GPU model stays loaded for 30s for instant back-to-back dictations, then auto-unloads
+- **Sound feedback** — synthesized audio cues for start, stop, and completion
+- **100% local** — no data leaves your machine
 
-1.  **Run the launcher**:
-    ```bash
-    ./run.sh
-    ```
-    *First run will download the AI model (~3GB).*
+## Quick Start
 
-2.  **Dictate**:
-    - **`Ctrl + Alt + 0`**: Start/Stop **English** Dictation
-    - **`Ctrl + Alt + 9`**: Start/Stop **Spanish** Dictation
-    - **`Ctrl + Alt + H`**: Show/Hide the UI Overlay
+```bash
+# Install system dependencies
+./install-deps.sh
 
-3.  **Paste**:
-    - Once you hear the "pop" sound, your text is ready. Press `Ctrl+V` to paste it.
+# Launch
+./run.sh
+```
 
-## ⚙️ Configuration
+First run downloads the AI model (~3GB).
 
-Settings can be tweaked in `src/config.py`:
+## Usage
 
-- **Model**: Defaults to `Systran/faster-distil-whisper-large-v3` (6x faster than standard Large).
-- **Timeout**: `MODEL_TIMEOUT` (Default: 30s) controls how long the model stays in VRAM.
-- **Hotkeys**: Customize global shortcuts.
+**Hotkeys** (defaults):
+- `Ctrl+Alt+0` — Record/Stop English
+- `Ctrl+Alt+9` — Record/Stop Spanish
 
-## 🔧 Requirements
+**Tray menu** (right-click the icon):
+- Record English / Record Spanish
+- Settings (change hotkeys)
+- Quit
 
-- Linux (Pop!_OS / Ubuntu / Debian)
-- `xdotool` (for window focus management)
-- `ffmpeg` (for audio processing)
+**Workflow**: Press hotkey → speak → press hotkey again → hear the pop → `Ctrl+V` to paste.
+
+The tray icon shows a purple **M** when idle and a red **R** when recording.
+
+## Requirements
+
+- Linux (Ubuntu / Pop!_OS / Debian)
 - Python 3.10+
-- NVIDIA GPU (Recommended for best performance)
+- NVIDIA GPU (recommended — falls back to CPU)
+- `ffmpeg`, `libportaudio2`
+- `wl-clipboard` (Wayland) or `xclip` (X11)
+- User must be in the `input` group for global hotkeys:
+  ```bash
+  sudo usermod -aG input $USER
+  # Log out and back in
+  ```
 
-## 📄 License
+## Configuration
 
-Distributed under the MIT License.
+Hotkeys are configurable via the Settings dialog (tray menu → Settings).
+
+Other settings in `src/config.py`:
+- `FINAL_MODEL_SIZE` — Whisper model (default: `Systran/faster-distil-whisper-large-v3`)
+- `MODEL_TIMEOUT` — seconds before unloading idle model (default: 30)
+- `DEVICE` / `COMPUTE_TYPE` — GPU settings (default: `cuda` / `float16`)
+
+## License
+
+MIT
