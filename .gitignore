@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.wav
+*.pyo
+.ruff_cache/
+.opencode/
+.delta9/
+.claude/
