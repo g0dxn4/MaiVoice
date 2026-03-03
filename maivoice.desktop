@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=MaiVoice
+Comment=Voice dictation for Linux
+Exec=INSTALL_DIR/run.sh
+Icon=INSTALL_DIR/assets/maivoice.png
+Terminal=false
+Type=Application
+Categories=Utility;Audio;
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
